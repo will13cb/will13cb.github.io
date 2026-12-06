@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- SEO -->
+    <title>Reproduction NeurIPS : mémoires LLM | William Caron-Bastarache</title>
+    <meta name="description" content="Reproduire un article NeurIPS 2026 sur la consolidation de mémoire des LLM : la chute principale redérivée exactement, une case divergente documentée." />
+    <link rel="canonical" href="https://williamcaronbastarache.com/projects/fr/projet-neurips-repro-fr.html" />
+    <link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html" />
+    <link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-neurips-repro-fr.html" />
+    <link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Caron-Bastarache" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:title" content="Reproduction NeurIPS : mémoires LLM | William Caron-Bastarache" />
+    <meta property="og:description" content="Reproduire un article NeurIPS 2026 sur la consolidation de mémoire des LLM : la chute principale redérivée exactement, une case divergente documentée." />
+    <meta property="og:url" content="https://williamcaronbastarache.com/projects/fr/projet-neurips-repro-fr.html" />
+    <meta property="og:image" content="https://williamcaronbastarache.com/img/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /SEO -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="inner">
+        <a class="brand" href="../../index-fr.html" aria-label="Accueil">
+          <div class="logo">W</div>
+          <span>William Caron-Bastarache</span>
+        </a>
+        <nav class="nav">
+          <a href="../../index-fr.html#portfolio">← Retour au portfolio</a>
+        </nav>
+        <div class="lang" aria-label="Sélection de langue">
+          <a class="lang-fr active" href="projet-neurips-repro-fr.html" hreflang="fr" lang="fr" aria-current="page">FR</a>
+          <a class="lang-en" href="../en/project-neurips-repro-en.html" hreflang="en" lang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home">
+        <div class="container hero">
+          <div class="wrap">
+            <div>
+              <span class="eyebrow">NeurIPS 2026 × Hugging Face · Repro Hackathon</span>
+              <h1 class="name"><span>Reproduire « Useful Memories Become Faulty When Continuously Updated by LLMs »</span></h1>
+              <p class="subtitle">
+                Redériver un résultat de NeurIPS 2026 à partir des résultats archivés par tâche. La chute principale se reproduit exactement, une case du tableau non, et les barres d'erreur de l'article reposent sur une notion d'exécution plus étroite qu'il n'y paraît.
+              </p>
+              <div class="cta-row" style="justify-content:center;">
+                <a class="btn btn-primary" href="#findings">Ce que la reproduction a montré</a>
+                <a class="btn btn-ghost" href="https://github.com/will13cb/faulty-llm-memories-repro" target="_blank" rel="noopener noreferrer">Code et journaux</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>De quoi il s'agit</h2>
+              <p class="muted">
+                Une reproduction de l'article <em>Useful Memories Become Faulty When Continuously Updated by LLMs</em>,
+                réalisée dans le cadre du ML Intern Repro Hackathon NeurIPS 2026 × Hugging Face.
+              </p>
+              <p class="muted">
+                Le but d'une reproduction n'est pas de donner raison à l'article. C'est de déterminer quelles parties
+                tiennent lorsqu'une autre personne les exécute, et de dire clairement où elles ne tiennent pas.
+              </p>
+            </div>
+            <div class="card">
+              <h2>En bref</h2>
+              <div class="bullets">
+                <div class="bullet"><label>Contexte</label><div>ML Intern Repro Hackathon NeurIPS 2026 × Hugging Face, décembre 2026.</div></div>
+                <div class="bullet"><label>Résultat clé</label><div>Le pass@1 sur ARC-Stream redérivé à partir des résultats archivés par tâche, sur 33 tâches. Correspondance exacte avec la figure publiée.</div></div>
+                <div class="bullet"><label>Reproduction</label><div>Du clone à froid au résultat en une minute environ. Aucune clé d'API requise.</div></div>
+                <div class="bullet"><label>Code</label><div><a href="https://github.com/will13cb/faulty-llm-memories-repro" target="_blank" rel="noopener noreferrer">github.com/will13cb/faulty-llm-memories-repro</a>, avec les journaux complets publiés.</div></div>
+                <div class="bullet"><label>Statut</label><div>Phase de reproduction terminée. L'essai d'autres modèles est en cours.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="findings">
+        <div class="container">
+          <h2>Ce que la reproduction a montré</h2>
+          <p class="muted" style="max-width:780px;">
+            Trois constats, du mieux au moins bien accordé avec l'article.
+          </p>
+
+          <div class="card" style="margin-top:16px;">
+            <span class="bug-badge found">Reproduit exactement</span>
+            <h3 style="margin:0 0 10px;">Le résultat principal tient</h3>
+            <p class="muted">
+              Redériver le pass@1 sur ARC-Stream à partir des résultats archivés par tâche reproduit exactement la
+              figure publiée : la performance chute après dix époques de consolidation de la mémoire.
+            </p>
+            <div class="stats stack">
+              <div class="stat">
+                <b>58,5 <i>± 5,4</i></b><span>pass@1, avant consolidation</span>
+              </div>
+              <div class="stat">
+                <b>38,5 <i>± 5,3</i></b><span>pass@1, après 10 époques de consolidation</span>
+                <div class="d">Les deux valeurs sont redérivées des résultats archivés par tâche sur 33 tâches, et correspondent toutes deux aux chiffres publiés.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-top:16px;">
+            <div class="card">
+              <span class="bug-badge missed">Une case diverge</span>
+              <h3 style="margin:0 0 10px;">Le pass@10 à l'époque 1</h3>
+              <p class="muted">
+                Les résultats archivés donnent 27 tâches résolues sur 33 à l'époque 1 en pass@10. Le tableau publié
+                en imprime 22 sur 33. Toutes les autres cases vérifiées concordent : l'écart est donc documenté
+                plutôt qu'expliqué à la hâte.
+              </p>
+            </div>
+            <div class="card">
+              <span class="bug-badge missed">Une réserve sur les barres d'erreur</span>
+              <h3 style="margin:0 0 10px;">Ce que « 10 exécutions » désigne</h3>
+              <p class="muted">
+                Les dix exécutions de l'article sont dix échantillons tirés contre une seule consolidation, et non dix
+                consolidations indépendantes. L'écart entre échantillons est donc plus étroit que ne le serait l'écart
+                entre consolidations : les barres d'erreur rapportées pourraient sous-estimer la variance réelle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="card">
+            <h2>Reproductible depuis un clone à froid</h2>
+            <p class="muted">
+              Le dépôt contient le code et les journaux, et le résultat revient en une minute environ depuis un clone
+              neuf, sans clé d'API. Une reproduction difficile à exécuter est une affirmation plutôt qu'une
+              vérification : le coût de la réexécution a donc été traité comme faisant partie du livrable.
+            </p>
+            <p class="muted">
+              L'application de la même procédure à d'autres modèles est en cours.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="contact">
+        <div class="container">
+          <div class="card" style="max-width:820px;margin:0 auto;text-align:center;">
+            <h2>Me contacter</h2>
+            <p class="muted">Ce projet vous intéresse ? Écrivez-moi.</p>
+            <div class="cta-row" style="justify-content:center;">
+              <a class="btn btn-primary" href="mailto:will13cb@gmail.com">will13cb@gmail.com</a>
+              <a class="btn btn-ghost" href="../../index-fr.html#portfolio">Retour au portfolio</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer">© <span id="y"></span> William Caron-Bastarache</div>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

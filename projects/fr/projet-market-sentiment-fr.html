@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- SEO -->
+    <title>Pipeline d'agents de sentiment de marché | William Caron-Bastarache</title>
+    <meta name="description" content="Un pipeline d'agents à deux couches qui transforme dépôts et transcriptions en variables de sentiment auditables avec étiquettes fermées." />
+    <link rel="canonical" href="https://williamcaronbastarache.com/projects/fr/projet-market-sentiment-fr.html" />
+    <link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-market-sentiment-en.html" />
+    <link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-market-sentiment-fr.html" />
+    <link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-market-sentiment-en.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Caron-Bastarache" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:title" content="Pipeline d'agents de sentiment de marché | William Caron-Bastarache" />
+    <meta property="og:description" content="Un pipeline d'agents à deux couches qui transforme dépôts et transcriptions en variables de sentiment auditables avec étiquettes fermées." />
+    <meta property="og:url" content="https://williamcaronbastarache.com/projects/fr/projet-market-sentiment-fr.html" />
+    <meta property="og:image" content="https://williamcaronbastarache.com/img/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /SEO -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="inner">
+        <a class="brand" href="../../index-fr.html" aria-label="Accueil">
+          <div class="logo">W</div>
+          <span>William Caron-Bastarache</span>
+        </a>
+        <nav class="nav">
+          <a href="../../index-fr.html#portfolio">← Retour au portfolio</a>
+        </nav>
+        <div class="lang" aria-label="Sélection de langue">
+          <a class="lang-fr active" href="projet-market-sentiment-fr.html" hreflang="fr" lang="fr" aria-current="page">FR</a>
+          <a class="lang-en" href="../en/project-market-sentiment-en.html" hreflang="en" lang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home">
+        <div class="container hero">
+          <div class="wrap">
+            <div>
+              <span class="eyebrow">Données / IA · Public et actif</span>
+              <h1 class="name"><span>Pipeline d'agents de sentiment de marché</span></h1>
+              <p class="subtitle">
+                Une conception à deux couches : un flux LangGraph sans état produit des instantanés de sentiment vérifiables et cachables, tandis qu'une couche distincte à outils rattache chaque affirmation à une citation et la confronte aux dépôts auprès de la SEC et aux transcriptions d'appels.
+              </p>
+              <div class="cta-row" style="justify-content:center;">
+                <a class="btn btn-primary" href="#design">Les deux couches</a>
+                <a class="btn btn-ghost" href="https://github.com/will13cb/market-sentiment" target="_blank" rel="noopener noreferrer">Code sur GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>De quoi il s'agit</h2>
+              <p class="muted">
+                Un pipeline d'agents qui transforme dépôts réglementaires, transcriptions et commentaires en variables
+                de sentiment vérifiables. C'est la couche d'événements qui manquait à
+                l'<a href="projet-event-driven-market-probability-engine-fr.html">Event-Driven Market Probability Engine</a> :
+                son agrégat par FNB et ses variables liées à la Fed alimentent cet entrepôt.
+              </p>
+              <p class="muted">
+                La question de conception n'est pas d'amener un modèle à produire un score de sentiment. C'est d'en
+                produire un que l'on puisse auditer après coup.
+              </p>
+            </div>
+            <div class="card">
+              <h2>En bref</h2>
+              <div class="bullets">
+                <div class="bullet"><label>Portée</label><div>Preuve de concept : 10 titres à grande capitalisation, 2 saisons de résultats, 4 réunions du FOMC.</div></div>
+                <div class="bullet"><label>Outils</label><div>LangGraph pour le flux de mesure, une couche distincte à outils pour le renseignement sur les événements.</div></div>
+                <div class="bullet"><label>Échantillonnage</label><div>3 échantillons par question à température 0, vote majoritaire, avec un score d'accord par étiquette.</div></div>
+                <div class="bullet"><label>Alimente</label><div>L'agrégat par FNB et les variables liées à la Fed entrent dans l'entrepôt PostgreSQL d'EDMP.</div></div>
+                <div class="bullet"><label>Code</label><div><a href="https://github.com/will13cb/market-sentiment" target="_blank" rel="noopener noreferrer">github.com/will13cb/market-sentiment</a></div></div>
+                <div class="bullet"><label>Statut</label><div>Public et actif.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="design">
+        <div class="container">
+          <h2>Deux couches, séparées par ce qui est vérifiable</h2>
+          <p class="muted" style="max-width:780px;">
+            La mesure et l'investigation n'échouent pas de la même manière : ce sont donc deux systèmes distincts
+            plutôt qu'un seul agent chargé des deux.
+          </p>
+
+          <div class="sys">
+            <div>
+              <span class="sys-num">01</span>
+              <h3>Un flux de mesure sans état</h3>
+              <p class="muted">
+                Un graphe LangGraph fixe, avec parallélisation par source et par variable. Parce que le graphe est
+                fixe et que les étapes ne conservent aucun état, les instantanés produits sont vérifiables et
+                cachables : les mêmes entrées donnent le même instantané de sentiment, et un relecteur peut voir
+                quelle source a produit quel chiffre.
+              </p>
+            </div>
+          </div>
+
+          <div class="sys">
+            <div>
+              <span class="sys-num">02</span>
+              <h3>Une couche de renseignement à outils</h3>
+              <p class="muted">
+                Distincte de la première, et volontairement non figée : une boucle analyste, vérificateur et critique
+                qui peut suivre une question là où elle mène. Chaque affirmation cite une citation, et chaque citation
+                est confrontée aux dépôts auprès de la SEC et aux transcriptions d'appels. La liberté d'enquêter se
+                paie par l'obligation de montrer la source.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <h2>D'où vient le déterminisme</h2>
+          <div class="grid grid-3" style="margin-top:14px;">
+            <div class="card">
+              <h3>Des ensembles d'étiquettes fermés</h3>
+              <p class="muted">
+                Les étiquettes proviennent d'un ensemble fermé plutôt que de texte libre, et les citations sont
+                confrontées au texte source dont elles se réclament. Un modèle qui ne peut pas inventer une catégorie
+                ne peut pas dériver vers elle.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Vote majoritaire, désaccord conservé</h3>
+              <p class="muted">
+                Trois échantillons par question à température 0, tranchés par vote majoritaire, avec un score d'accord
+                par étiquette conservé. Une étiquette sur laquelle les échantillons divergent n'est pas promue en
+                douce au rang de réponse sûre.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Mise en quarantaine plutôt qu'échec</h3>
+              <p class="muted">
+                Une étape sans réponse possible est mise en quarantaine au lieu de faire échouer l'exécution. Un
+                pipeline qui meurt sur une seule question sans réponse est un pipeline que personne n'exécute.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>Testable sans rien dépenser</h2>
+              <p class="muted">
+                Un mode hors ligne reproduit le graphe complet au moyen d'une heuristique par mots-clés : l'intégration
+                continue exerce donc la structure réelle sans aucun coût d'API. La justesse de l'étiquetage est une
+                question distincte, vérifiée contre un modèle de référence plus fort, Claude Opus 4.5, plutôt que
+                déduite du simple fait que le graphe s'est exécuté.
+              </p>
+            </div>
+            <div class="card">
+              <h2>Deux limites strictes</h2>
+              <p class="muted">
+                La rigueur point-in-time : un document ne compte pour une variable que s'il était disponible avant la
+                date de coupure de celle-ci, ce qui rend la sortie utilisable par un backtest au lieu d'y faire fuiter
+                l'avenir en douce.
+              </p>
+              <p class="muted">
+                Et un plafond de dépense strict par magasin, pour qu'une boucle emballée coûte un montant connu plutôt
+                qu'indéfini.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="contact">
+        <div class="container">
+          <div class="card" style="max-width:820px;margin:0 auto;text-align:center;">
+            <h2>Me contacter</h2>
+            <p class="muted">Ce projet vous intéresse ? Écrivez-moi.</p>
+            <div class="cta-row" style="justify-content:center;">
+              <a class="btn btn-primary" href="mailto:will13cb@gmail.com">will13cb@gmail.com</a>
+              <a class="btn btn-ghost" href="../../index-fr.html#portfolio">Retour au portfolio</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer">© <span id="y"></span> William Caron-Bastarache</div>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

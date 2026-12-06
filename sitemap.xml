@@ -6,7 +6,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/index-fr.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/"/>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,9 +15,81 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/index-fr.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/"/>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://williamcaronbastarache.com/projects/en/project-event-driven-market-probability-engine-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-event-driven-market-probability-engine-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-event-driven-market-probability-engine-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-event-driven-market-probability-engine-en.html"/>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://williamcaronbastarache.com/projects/fr/projet-event-driven-market-probability-engine-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-event-driven-market-probability-engine-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-event-driven-market-probability-engine-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-event-driven-market-probability-engine-en.html"/>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://williamcaronbastarache.com/projects/en/project-market-sentiment-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-market-sentiment-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-market-sentiment-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-market-sentiment-en.html"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://williamcaronbastarache.com/projects/fr/projet-market-sentiment-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-market-sentiment-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-market-sentiment-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-market-sentiment-en.html"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-neurips-repro-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://williamcaronbastarache.com/projects/fr/projet-neurips-repro-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-neurips-repro-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-alphaforge-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://williamcaronbastarache.com/projects/fr/projet-alphaforge-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-alphaforge-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://williamcaronbastarache.com/projects/en/project-operating-systems-c-en.html</loc>
@@ -56,38 +128,20 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://williamcaronbastarache.com/projects/en/project-event-driven-market-probability-engine-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-event-driven-market-probability-engine-en.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-event-driven-market-probability-engine-fr.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-event-driven-market-probability-engine-en.html"/>
-    <lastmod>2026-10-09</lastmod>
+    <loc>https://williamcaronbastarache.com/projects/en/project-revenue-nowcast-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-revenue-nowcast-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-nowcast-revenus-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-revenue-nowcast-en.html"/>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://williamcaronbastarache.com/projects/fr/projet-event-driven-market-probability-engine-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-event-driven-market-probability-engine-en.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-event-driven-market-probability-engine-fr.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-event-driven-market-probability-engine-en.html"/>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://williamcaronbastarache.com/projects/en/project-financial-event-extraction-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-financial-event-extraction-en.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-financial-event-extraction-fr.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-financial-event-extraction-en.html"/>
-    <lastmod>2026-10-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://williamcaronbastarache.com/projects/fr/projet-financial-event-extraction-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-financial-event-extraction-en.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-financial-event-extraction-fr.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-financial-event-extraction-en.html"/>
-    <lastmod>2026-10-09</lastmod>
+    <loc>https://williamcaronbastarache.com/projects/fr/projet-nowcast-revenus-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-revenue-nowcast-en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-nowcast-revenus-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-revenue-nowcast-en.html"/>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -162,23 +216,5 @@
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://williamcaronbastarache.com/projects/en/project-revenue-nowcast-en.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-revenue-nowcast-en.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-nowcast-revenus-fr.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-revenue-nowcast-en.html"/>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://williamcaronbastarache.com/projects/fr/projet-nowcast-revenus-fr.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-revenue-nowcast-en.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-nowcast-revenus-fr.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-revenue-nowcast-en.html"/>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>

@@ -866,9 +866,35 @@ ul.tight strong {
 /* Anchor targets clear the sticky header, which is 109px at desktop widths and
    taller once the nav wraps. Without this every #section link lands with its
    heading hidden behind the topbar. */
-section[id] { scroll-margin-top: 120px; }
-@media (max-width: 1100px) { section[id] { scroll-margin-top: 215px; } }
-@media (max-width: 860px)  { section[id] { scroll-margin-top: 168px; } }
+section[id], .subsection[id] { scroll-margin-top: 120px; }
+@media (max-width: 1100px) { section[id], .subsection[id] { scroll-margin-top: 215px; } }
+@media (max-width: 860px)  { section[id], .subsection[id] { scroll-margin-top: 168px; } }
+@media (max-width: 768px)  { section[id], .subsection[id] { scroll-margin-top: 92px; } }
+
+/* On phones the eight-item site nav wrapped into five rows and ate the whole
+   first screen. Hide it there: the page is one scroll, and the logo still
+   returns home. Project pages keep their single "Back to Portfolio" link,
+   which is why this targets .nav.site and not every .nav. */
+@media (max-width: 768px) {
+  .nav.site { display: none; }
+}
+
+/* A subsection inside a section: Research under Portfolio, Achievements under
+   Involvement. They get a heading and an anchor without a tenth nav item. */
+.subsection {
+  margin-top: 54px;
+}
+.subhead {
+  font-family: "Source Serif 4", serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 4px;
+}
+@media (max-width: 860px) {
+  .subsection { margin-top: 40px; }
+  .subhead { font-size: 22px; }
+}
 
 /* ---- "Bugs that passed every test" section (EDMP) ---- */
 .bug-badge {

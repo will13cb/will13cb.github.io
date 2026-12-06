@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- SEO -->
+    <title>AlphaForge AI | William Caron-Bastarache</title>
+    <meta name="description" content="A multi-agent investment advisor on Amazon Bedrock that justifies every number against a 17-rule deterministic guard. 16/16 adversarial profiles pass." />
+    <link rel="canonical" href="https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html" />
+    <link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html" />
+    <link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-alphaforge-fr.html" />
+    <link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Caron-Bastarache" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AlphaForge AI | William Caron-Bastarache" />
+    <meta property="og:description" content="A multi-agent investment advisor on Amazon Bedrock that justifies every number against a 17-rule deterministic guard. 16/16 adversarial profiles pass." />
+    <meta property="og:url" content="https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html" />
+    <meta property="og:image" content="https://williamcaronbastarache.com/img/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /SEO -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="inner">
+        <a class="brand" href="../../index.html" aria-label="Home">
+          <div class="logo">W</div>
+          <span>William Caron-Bastarache</span>
+        </a>
+        <nav class="nav">
+          <a href="../../index.html#portfolio">← Back to Portfolio</a>
+        </nav>
+        <div class="lang" aria-label="Language selection">
+          <a class="lang-fr" href="../fr/projet-alphaforge-fr.html" hreflang="fr" lang="fr">FR</a>
+          <a class="lang-en active" href="project-alphaforge-en.html" hreflang="en" lang="en" aria-current="page">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home">
+        <div class="container hero">
+          <div class="wrap">
+            <div>
+              <span class="eyebrow">PolyFinances Datathon 2026 · Banque Nationale × AWS</span>
+              <h1 class="name"><span>AlphaForge AI</span></h1>
+              <p class="subtitle">
+                A multi-agent investment advisor built with Strands on Amazon Bedrock. It profiles a client's real loss limits and proposes up to three portfolio strategies, justifying every number against a deterministic guard rather than letting the model invent figures.
+              </p>
+              <div class="cta-row" style="justify-content:center;">
+                <a class="btn btn-primary" href="#guard">The guard</a>
+                <a class="btn btn-ghost" href="https://github.com/will13cb/alphaforge-ai" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>What it does</h2>
+              <p class="muted">
+                A multi-agent investment advisor. It profiles a client's real loss limits, rather than the risk
+                tolerance they claim on a form, and proposes up to three portfolio strategies against them.
+              </p>
+              <p class="muted">
+                Built for the PolyFinances Datathon 2026 at Polytechnique Montréal, run with Banque Nationale
+                and AWS.
+              </p>
+            </div>
+            <div class="card">
+              <h2>At a glance</h2>
+              <div class="bullets">
+                <div class="bullet"><label>Context</label><div>PolyFinances Datathon 2026, Banque Nationale × AWS, Polytechnique Montréal.</div></div>
+                <div class="bullet"><label>Stack</label><div>Strands on Amazon Bedrock, Claude Opus 5.5, S3.</div></div>
+                <div class="bullet"><label>Guardrail</label><div>A 17-rule deterministic guard. Every number the advisor states has to justify itself against it.</div></div>
+                <div class="bullet"><label>Testing</label><div>16 of 16 adversarial client profiles pass. 400+ offline tests.</div></div>
+                <div class="bullet"><label>Code</label><div><a href="https://github.com/will13cb/alphaforge-ai" target="_blank" rel="noopener noreferrer">github.com/will13cb/alphaforge-ai</a></div></div>
+                <div class="bullet"><label>Status</label><div>Completed, submitted to the hackathon.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guard">
+        <div class="container">
+          <h2>The model does not get to invent figures</h2>
+          <p class="muted" style="max-width:780px;">
+            The failure mode for an LLM giving financial advice is not that it refuses to answer. It is that it
+            answers fluently with a number nobody checked. The design assumes that will happen and puts a
+            deterministic layer in the way.
+          </p>
+          <div class="stats" style="margin-top:14px;">
+            <div class="stat"><b>17 <i>rules</i></b><span>deterministic guard</span></div>
+            <div class="stat"><b>16/16 <i></i></b><span>adversarial profiles pass</span></div>
+            <div class="stat"><b>400+ <i>tests</i></b><span>run offline</span></div>
+          </div>
+          <p class="guard">
+            <b>How it works:</b> every figure the advisor puts in front of a client is justified against the 17-rule
+            guard before it is shown, instead of being taken on the model's word. Every run is traced to S3, so a
+            recommendation can be reconstructed after the fact rather than trusted at the time.
+          </p>
+        </div>
+      </section>
+
+
+      <section id="contact">
+        <div class="container">
+          <div class="card" style="max-width:820px;margin:0 auto;text-align:center;">
+            <h2>Contact Me</h2>
+            <p class="muted">Interested in this project? Write me.</p>
+            <div class="cta-row" style="justify-content:center;">
+              <a class="btn btn-primary" href="mailto:will13cb@gmail.com">will13cb@gmail.com</a>
+              <a class="btn btn-ghost" href="../../index.html#portfolio">Back to portfolio</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer">© <span id="y"></span> William Caron-Bastarache</div>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

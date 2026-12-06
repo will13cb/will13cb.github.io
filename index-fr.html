@@ -79,7 +79,7 @@
           <div class="logo">W</div>
           <span>William Caron-Bastarache</span>
         </a>
-        <nav class="nav">
+        <nav class="nav site">
           <a class="about" href="#about">À propos</a>
           <a class="skills" href="#skills">Compétences</a>
           <a class="port" href="#portfolio">Portfolio</a>
@@ -87,7 +87,6 @@
           <a class="inv" href="#involvement">Implication</a>
           <a class="edu" href="#education">Études</a>
           <a class="cert" href="#certificates">Certifications</a>
-          <a class="cw" href="#coursework">Cours</a>
           <a class="contact" href="#contact">Contact</a>
         </nav>
         <div class="lang" aria-label="Sélection de langue">
@@ -103,13 +102,13 @@
   <div class="container hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Montréal, QC · Ouvert aux stages</span>
+        <span class="eyebrow">Montréal, QC · BRP (hiver 2027) · RBC Amplify (été 2027) — ouvert à l'automne 2027</span>
         <h1 class="name">
           <span>William</span>
           <span class="accent">Caron-Bastarache</span>
         </h1>
         <p class="subtitle">
-          <strong>Étudiant en informatique</strong> à l’Université de Montréal développant des systèmes robustes et orientés données à l’intersection de l’analyse quantitative et du génie logiciel.
+          <strong>Étudiant en informatique</strong> à l’Université de Montréal qui construit des pipelines d’apprentissage automatique et des systèmes multi-agents, et qui fait de la recherche sur la fiabilité des agents LLM.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#portfolio">Voir les projets</a>
@@ -127,6 +126,14 @@
     <div class="about-cols" style="margin-top: 18px">
       <div class="card">
         <p style="margin: 0 0 8px">
+          Étudiant en informatique à l’UdeM, je construis des pipelines d’apprentissage automatique et des systèmes
+          multi-agents, et je fais de la recherche sur la fiabilité des agents LLM.
+        </p>
+        <p class="muted" style="margin: 0 0 12px">
+          <strong>Stagiaire en science des données (optimisation)</strong> à venir chez BRP à l’hiver 2027, et
+          <strong>stagiaire en ingénierie des données</strong> chez RBC Amplify à l’été 2027.
+        </p>
+        <p class="muted" style="margin: 0 0 12px">
           Je conçois des systèmes structurés et fiables qui transforment des données brutes en résultats mesurables.
         </p>
         <p class="muted" style="margin: 0 0 12px">
@@ -248,21 +255,25 @@
           <strong>Event-Driven Market Probability Engine</strong>
         </div>
         <div class="desc">
-          Un entrepôt PostgreSQL en couches et un modèle probabiliste validé en walk-forward, construits pour tester
-          honnêtement si les mouvements des FNB du lendemain sont prévisibles. Réponse mesurée : aucun avantage
-          exploitable, et l’ingénierie sert à rendre ce verdict fiable. 15 FNB, 32 295 lignes, 36 tests.
+          Un entrepôt PostgreSQL en couches et un pipeline Python + SQL sur 15 FNB et plus de 32 000 lignes
+                quotidiennes, avec ingestion concurrente en asyncio et une rigueur point-in-time garantie par 36 cas
+                pytest et 6 invariants de base de données. La validation glissante sur 5 plis expansifs, avec trois
+                règles de positionnement backtestées nettes de coûts contre l'achat-conservation, confirme l'absence
+                d'avantage exploitable. Désormais prolongé par le pipeline d'agents de sentiment de marché.
         </div>
       </a>
-      <a class="tile sf" href="projects/fr/projet-financial-event-extraction-fr.html">
+      <a class="tile sf" href="projects/fr/projet-market-sentiment-fr.html">
         <div class="thumb" style="background-image: url('/img/mfi-agents.svg')"></div>
         <div class="meta">
-          <div class="cat">Données / IA · En planification</div>
-          <strong>Renseignement financier multi-sources</strong>
+          <div class="cat">Données / IA · Public et actif</div>
+          <strong>Pipeline d'agents de sentiment de marché</strong>
         </div>
         <div class="desc">
-          Un pipeline agentique en conception, lisant les documents officiels et les commentaires informels qui
-          les entourent, pour produire une note de recherche et un panel de variables quotidien. Il alimente le
-          moteur de probabilité, qu’un backtest pré-enregistré juge, puis tourne en direct.
+          Une conception à deux couches : un flux LangGraph sans état produit des instantanés de sentiment
+          vérifiables et cachables, tandis qu'une couche distincte à outils rattache chaque affirmation à une
+          citation et la confronte aux dépôts auprès de la SEC et aux transcriptions d'appels. Étiquettes fermées,
+          vote majoritaire et rigueur point-in-time de bout en bout. Son agrégat par FNB et ses variables liées à
+          la Fed alimentent l'entrepôt d'EDMP.
         </div>
       </a>
     </div>
@@ -270,6 +281,50 @@
      <!-- Completed -->
     <h3 style="margin-top:28px;">Terminés</h3>
     <div class="tiles" id="tiles" style="margin-top:12px;">
+
+      <a class="tile sf" href="projects/fr/projet-neurips-repro-fr.html">
+        <div class="thumb" style="background-image: url('/img/neurips-thumb.svg')"></div>
+        <div class="meta">
+          <div class="cat">Recherche / AA · NeurIPS 2026 × Hugging Face</div>
+          <strong>Reproduire un résultat NeurIPS sur la consolidation de mémoire</strong>
+        </div>
+        <div class="desc">
+          Le résultat principal sur ARC-Stream redérivé à partir des résultats archivés par tâche, sur 33 tâches :
+          le pass@1 passe de 58,5 à 38,5 après dix époques de consolidation de la mémoire, exactement comme la
+          figure publiée. Une case du tableau qui diverge est documentée, ainsi que la raison pour laquelle les
+          barres d'erreur de l'article pourraient sous-estimer la variance. Reproductible depuis un clone à froid
+          en une minute environ.
+        </div>
+      </a>
+
+      <a class="tile sf" href="projects/fr/projet-alphaforge-fr.html">
+        <div class="thumb" style="background-image: url('/img/alphaforge-thumb.svg')"></div>
+        <div class="meta">
+          <div class="cat">Multi-agents / AWS · Datathon PolyFinances 2026</div>
+          <strong>AlphaForge AI</strong>
+        </div>
+        <div class="desc">
+          Un conseiller en placement multi-agents conçu avec Strands sur Amazon Bedrock. Il établit les limites de
+          perte réelles d'un client et propose jusqu'à trois stratégies de portefeuille, en justifiant chaque chiffre
+          devant un garde-fou déterministe de 17 règles plutôt qu'en laissant le modèle les inventer. 16 profils
+          adverses sur 16 réussissent, avec plus de 400 tests hors ligne et chaque exécution tracée vers S3.
+        </div>
+      </a>
+
+      <a class="tile sf" href="https://github.com/will13cb/compass" target="_blank" rel="noopener noreferrer">
+        <div class="thumb" style="background-image: url('/img/compass-thumb.svg')"></div>
+        <div class="meta">
+          <div class="cat">Accessibilité / Agents · GDG × Google, nov. 2026</div>
+          <strong>Compass — agent vocal de navigation ↗</strong>
+        </div>
+        <div class="desc">
+          Un agent vocal de navigation pour les personnes aveugles ou malvoyantes : on énonce un objectif en langage
+          courant et l'agent lit la page via l'arbre d'accessibilité de Chrome, remplit les formulaires et clique. Une
+          extension Guardian confronte chaque appel d'outil au mandat énoncé avant son exécution, exige une
+          confirmation vocale avant tout paiement et signale le texte de page visant à détourner l'agent. Bâti sur
+          Google ADK, Gemini 3.8 sur Vertex AI, Firestore et Cloud Run. Dépôt d'équipe.
+        </div>
+      </a>
 
       <a class="tile sf" href="projects/fr/projet-systemes-exploitation-c-fr.html">
         <div class="thumb" style="background-image: url('/img/os-memory.svg')"></div>
@@ -361,11 +416,30 @@
       </a>
 
     </div>
+
+          <div class="subsection" id="research">
+            <h3 class="subhead">Recherche</h3>
+            <div class="card" style="margin-top:16px;">
+              <div class="t-item">
+                <div class="t-title">Le biais d'auto-explication chez les agents LLM</div>
+                <div class="t-meta">En cours</div>
+                <p class="muted">
+                  Je rédige actuellement un article de recherche sur le biais d'auto-explication chez les agents LLM :
+                  la raison qu'un modèle invente lui-même pour justifier un choix peut-elle ensuite orienter son
+                  comportement ultérieur ? Un premier pilote sur six modèles confirme que le dispositif fonctionne — les
+                  raisons avancées pour un choix dicté par la position ne mentionnent jamais la position — et un
+                  protocole expérimental resserré est prêt pour sa première exécution complète.
+                </p>
+              </div>
+            </div>
+          </div>
   </div>
 </section>
 
 
       <!-- EXPERIENCE -->
+
+
       <section id="experience">
         <div class="container">
           <h2>Expérience</h2>
@@ -376,6 +450,12 @@
                 <div class="t-org">BRP</div>
                 <div class="t-meta">Québec, QC — Hiver 2027</div>
                 <p class="muted">Stage à venir portant sur l’optimisation, l’analyse de données et les méthodes quantitatives appliquées à des problèmes opérationnels.</p>
+              </div>
+              <div class="t-item">
+                <div class="t-title">Stagiaire en ingénierie des données — Amplify (à venir)</div>
+                <div class="t-org">RBC</div>
+                <div class="t-meta">Toronto, ON — Été 2027</div>
+                <p class="muted">Sélectionné pour le programme Amplify de RBC : une équipe de quatre personnes qui conçoit une solution axée sur les données et la présente.</p>
               </div>
               <div class="t-item">
                 <div class="t-title">Sauveteur (Lifeguard)</div>
@@ -432,20 +512,18 @@
               </div>
             </div>
           </div>
-        </div>
-      </section>
-      <!-- RÉALISATIONS -->
-      <section id="achievements">
-        <div class="container">
-          <h2>Réalisations</h2>
-          <div class="grid grid-2" style="margin-top: 16px">
-            <div class="card timeline">
-              <div class="t-item">
-                <div class="t-title">Top 3 des soumissions Kiro, YouthTech@AWS Bootcamp</div>
-                <div class="t-org">Amazon Web Services · Université de Montréal × Polytechnique Montréal</div>
-                <div class="t-meta">Novembre 2026</div>
-                <p class="muted">Conception de Flappy Kiro avec le flux de travail piloté par spécifications de Kiro : noyau de jeu déterministe, tests basés sur les propriétés (Vitest, fast-check), serveurs MCP personnalisés et CI/CD vers GitHub Pages.</p>
-                <p style="margin-top:10px;"><a href="https://williamcaronbastarache.com/flappy-kiro/" target="_blank" rel="noopener">▶ Jouer</a> · <a href="https://github.com/will13cb/flappy-kiro" target="_blank" rel="noopener">GitHub</a></p>
+
+          <div class="subsection" id="achievements">
+            <h3 class="subhead">Réalisations</h3>
+            <div class="grid grid-2" style="margin-top: 16px">
+              <div class="card timeline">
+                <div class="t-item">
+                  <div class="t-title">Top 3 des soumissions Kiro, YouthTech@AWS Bootcamp</div>
+                  <div class="t-org">Amazon Web Services · Université de Montréal × Polytechnique Montréal</div>
+                  <div class="t-meta">Novembre 2026</div>
+                  <p class="muted">Conception de Flappy Kiro avec le flux de travail piloté par spécifications de Kiro : noyau de jeu déterministe, tests basés sur les propriétés (Vitest, fast-check), serveurs MCP personnalisés et CI/CD vers GitHub Pages.</p>
+                  <p style="margin-top:10px;"><a href="https://williamcaronbastarache.com/flappy-kiro/" target="_blank" rel="noopener">▶ Jouer</a> · <a href="https://github.com/will13cb/flappy-kiro" target="_blank" rel="noopener">GitHub</a></p>
+                </div>
               </div>
             </div>
           </div>
@@ -494,159 +572,6 @@
         </div>
       </section>
 
-      <!-- COURSEWORK -->
-      <section id="coursework">
-        <div class="container">
-          <h2>Cours</h2>
-          <p class="muted">
-            Cours universitaires sélectionnés & brèves descriptions.
-          </p>
-
-          <!-- CS Core -->
-          <div class="grid grid-3" style="margin-top: 16px">
-            <div class="card">
-              <h3>IFT 1015 — Programmation 1</h3>
-              <p class="muted">Introduction aux concepts et techniques de base.</p>
-            </div>
-            <div class="card">
-              <h3>IFT 1025 — Programmation 2</h3>
-              <p class="muted">Suite de programmation ; construction logicielle.</p>
-            </div>
-            <div class="card">
-              <h3>IFT 2015 — Structures de données</h3>
-              <p class="muted">TAD ; arbres, dictionnaires, files de priorité, graphes.</p>
-            </div>
-          </div>
-
-          <!-- PL & Theory -->
-          <div class="grid grid-3" style="margin-top: 16px">
-            <div class="card">
-              <h3>IFT 2035 — Concepts des langages</h3>
-              <p class="muted">Modèles d'exécution, passage de paramètres, paradigmes.</p>
-            </div>
-            <div class="card">
-              <h3>IFT 2105 — Informatique théorique</h3>
-              <p class="muted">Automates/regex, grammaires, calculabilité, complexité.</p>
-            </div>
-            <div class="card">
-              <h3>IFT 2255 — Génie logiciel</h3> 
-              <p class="muted">Cycle de vie, analyse/modélisation, conception OO, débogage.</p>
-            </div>
-          </div>
-
-          <!-- Quality & Systems -->
-          <div class="grid grid-3" style="margin-top: 16px">
-            <div class="card">
-              <h3>IFT 3913 — Qualité du logiciel et métriques</h3>
-              <p class="muted">
-                AQ, normes, tests/revues, métriques produit/processus.
-              </p>
-            </div>
-            <div class="card">
-              <h3>IFT 1215 — Introduction aux systèmes informatiques</h3>
-              <p class="muted">Fondements des systèmes informatiques.</p>
-            </div>
-            <div class="card">
-              <h3>IFT 1227 — Architecture des ordinateurs 1</h3>
-              <p class="muted">Notions fondamentales d'architecture.</p>
-            </div>
-          </div>
-
-          <!-- Math & Context -->
-          <div class="grid grid-3" style="margin-top: 16px">
-            <div class="card">
-              <h3>MAT 1600 — Algèbre linéaire</h3>
-              <p class="muted">
-                Systèmes, espaces vectoriels, transformations, diagonalisation.
-              </p>
-            </div>
-            <div class="card">
-              <h3>MAT 1400 — Calcul 1</h3>
-              <p class="muted">
-                Calcul différentiel et intégral, fonctions, limites, dérivées.
-              </p>
-            </div>
-            <div class="card">
-              <h3>MAT 1978 — Probabilités et statistique</h3>
-              <p class="muted">
-                Lois, TCL/LGN, inférence, régression.
-              </p>
-            </div>
-          </div>
-
-          <!-- Autres -->
-          <div class="grid grid-3" style="margin-top: 16px">
-            <div class="card">
-              <h3>ECN 1000 — Principes d'économie</h3>
-              <p class="muted">
-                Coût d'opportunité, offre et demande, choix des consommateurs,
-                décisions de production des firmes, marchés concurrentiels,
-                monopole, efficacité et commerce international.
-              </p>
-            </div>
-            
-            <div class="card">
-              <h3>ECN 1700 — Économie et mondialisation</h3>
-              <p class="muted">
-                Analyse économique des enjeux de la mondialisation
-                et des dynamiques économiques internationales.
-              </p>
-            </div>
-            
-            <div class="card">
-              <h3>IFT 1065 — Structures discrètes en informatique</h3>
-              <p class="muted">
-                Logique propositionnelle. Ensembles. Suites et fonctions.
-                Algorithmes. Matrices booléennes. Raisonnement mathématique et induction.
-                Combinatoire. Relations de récurrence. Graphes et arbres.
-              </p>
-            </div>
-          
-            <div class="card">
-              <h3>IFT 1005 — Design et développement Web</h3>
-              <p class="muted">
-                Introduction à l’internet et au Web. Langages de balisage et validation.
-                Standards et accessibilité. Feuilles de style pour texte et graphisme.
-                Design web. Optimisation des sites. Formulaires et interactivité.
-                Introduction aux gestionnaires de contenu.
-              </p>
-            </div>
-            <div class="card">
-              <h3>IFT 2505 — Optimisation linéaire</h3>
-              <p class="muted">
-                Modèles linéaires. Méthode du simplexe. Dualité. Post-optimisation.
-                Analyse de sensibilité. Problèmes à structures particulières.
-                Modèles entiers. Méthodes des plans de coupe. Branch-and-bound.
-              </p>
-            </div>
-            <div class="card">
-              <h3>IFT 2245 — Systèmes d'exploitation</h3>
-              <p class="muted">
-                Fonctions principales. Gestion du parallélisme. Synchronisation. Interblocage.
-                Ordonnancement. Gestion de la mémoire et des E/S. Fichiers.
-                Protection et systèmes distribués.
-              </p>
-            </div>
-            <div class="card">
-              <h3>STT 1700 — Introduction à la statistique</h3>
-              <p class="muted">
-                Description et production des données. Probabilités. Inférence.
-                Intervalles de confiance et tests d'hypothèses. Données de comptage.
-                Tableaux de contingence. Régression linéaire simple.
-                <em>Remarque : utilisation d'un logiciel.</em>
-              </p>
-            </div>
-            <div class="card">
-              <h3>IFT 2125 — Introduction à l'algorithmique</h3>
-              <p class="muted">
-                Conception et analyse d'algorithmes. Notation asymptotique, relations de récurrence.
-                Algorithmes gloutons, diviser-pour-régner, programmation dynamique, parcours de graphes,
-                retour sur trace, algorithmes probabilistes.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- CONTACT -->
       <section id="contact">

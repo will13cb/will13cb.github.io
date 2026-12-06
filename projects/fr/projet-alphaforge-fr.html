@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- SEO -->
+    <title>AlphaForge AI, conseiller multi-agents | William Caron-Bastarache</title>
+    <meta name="description" content="Un conseiller en placement multi-agents sur Amazon Bedrock qui justifie chaque chiffre devant un garde-fou déterministe de 17 règles." />
+    <link rel="canonical" href="https://williamcaronbastarache.com/projects/fr/projet-alphaforge-fr.html" />
+    <link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html" />
+    <link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-alphaforge-fr.html" />
+    <link rel="alternate" hreflang="x-default" href="https://williamcaronbastarache.com/projects/en/project-alphaforge-en.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Caron-Bastarache" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:title" content="AlphaForge AI, conseiller multi-agents | William Caron-Bastarache" />
+    <meta property="og:description" content="Un conseiller en placement multi-agents sur Amazon Bedrock qui justifie chaque chiffre devant un garde-fou déterministe de 17 règles." />
+    <meta property="og:url" content="https://williamcaronbastarache.com/projects/fr/projet-alphaforge-fr.html" />
+    <meta property="og:image" content="https://williamcaronbastarache.com/img/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /SEO -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="inner">
+        <a class="brand" href="../../index-fr.html" aria-label="Accueil">
+          <div class="logo">W</div>
+          <span>William Caron-Bastarache</span>
+        </a>
+        <nav class="nav">
+          <a href="../../index-fr.html#portfolio">← Retour au portfolio</a>
+        </nav>
+        <div class="lang" aria-label="Sélection de langue">
+          <a class="lang-fr active" href="projet-alphaforge-fr.html" hreflang="fr" lang="fr" aria-current="page">FR</a>
+          <a class="lang-en" href="../en/project-alphaforge-en.html" hreflang="en" lang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home">
+        <div class="container hero">
+          <div class="wrap">
+            <div>
+              <span class="eyebrow">Datathon PolyFinances 2026 · Banque Nationale × AWS</span>
+              <h1 class="name"><span>AlphaForge AI</span></h1>
+              <p class="subtitle">
+                Un conseiller en placement multi-agents conçu avec Strands sur Amazon Bedrock. Il établit les limites de perte réelles d'un client et propose jusqu'à trois stratégies de portefeuille, en justifiant chaque chiffre devant un garde-fou déterministe plutôt qu'en laissant le modèle les inventer.
+              </p>
+              <div class="cta-row" style="justify-content:center;">
+                <a class="btn btn-primary" href="#guard">Le garde-fou</a>
+                <a class="btn btn-ghost" href="https://github.com/will13cb/alphaforge-ai" target="_blank" rel="noopener noreferrer">Code sur GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>Ce que ça fait</h2>
+              <p class="muted">
+                Un conseiller en placement multi-agents. Il établit les limites de perte réelles d'un client, plutôt
+                que la tolérance au risque déclarée dans un formulaire, et propose jusqu'à trois stratégies de
+                portefeuille en regard de celles-ci.
+              </p>
+              <p class="muted">
+                Conçu pour le Datathon PolyFinances 2026 à Polytechnique Montréal, tenu avec la Banque Nationale
+                et AWS.
+              </p>
+            </div>
+            <div class="card">
+              <h2>En bref</h2>
+              <div class="bullets">
+                <div class="bullet"><label>Contexte</label><div>Datathon PolyFinances 2026, Banque Nationale × AWS, Polytechnique Montréal.</div></div>
+                <div class="bullet"><label>Outils</label><div>Strands sur Amazon Bedrock, Claude Opus 5.5, S3.</div></div>
+                <div class="bullet"><label>Garde-fou</label><div>Un garde-fou déterministe de 17 règles. Chaque chiffre avancé par le conseiller doit se justifier devant lui.</div></div>
+                <div class="bullet"><label>Tests</label><div>16 profils clients adverses sur 16 passent. Plus de 400 tests hors ligne.</div></div>
+                <div class="bullet"><label>Code</label><div><a href="https://github.com/will13cb/alphaforge-ai" target="_blank" rel="noopener noreferrer">github.com/will13cb/alphaforge-ai</a></div></div>
+                <div class="bullet"><label>Statut</label><div>Terminé, soumis au hackathon.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guard">
+        <div class="container">
+          <h2>Le modèle n'a pas le droit d'inventer des chiffres</h2>
+          <p class="muted" style="max-width:780px;">
+            Le mode de défaillance d'un LLM qui donne des conseils financiers n'est pas le refus de répondre. C'est
+            une réponse fluide contenant un chiffre que personne n'a vérifié. La conception part du principe que cela
+            arrivera et place une couche déterministe sur le chemin.
+          </p>
+          <div class="stats" style="margin-top:14px;">
+            <div class="stat"><b>17 <i>règles</i></b><span>garde-fou déterministe</span></div>
+            <div class="stat"><b>16/16 <i></i></b><span>profils adverses réussis</span></div>
+            <div class="stat"><b>400+ <i>tests</i></b><span>exécutés hors ligne</span></div>
+          </div>
+          <p class="guard">
+            <b>Comment ça marche :</b> chaque chiffre présenté au client est justifié devant le garde-fou de 17 règles
+            avant d'être affiché, au lieu d'être accepté sur la parole du modèle. Chaque exécution est tracée vers S3,
+            de sorte qu'une recommandation peut être reconstituée après coup plutôt que crue sur le moment.
+          </p>
+        </div>
+      </section>
+
+
+      <section id="contact">
+        <div class="container">
+          <div class="card" style="max-width:820px;margin:0 auto;text-align:center;">
+            <h2>Me contacter</h2>
+            <p class="muted">Ce projet vous intéresse ? Écrivez-moi.</p>
+            <div class="cta-row" style="justify-content:center;">
+              <a class="btn btn-primary" href="mailto:will13cb@gmail.com">will13cb@gmail.com</a>
+              <a class="btn btn-ghost" href="../../index-fr.html#portfolio">Retour au portfolio</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer">© <span id="y"></span> William Caron-Bastarache</div>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

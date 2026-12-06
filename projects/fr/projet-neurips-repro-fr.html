@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- SEO -->
     <title>Reproduction NeurIPS : mémoires LLM | William Caron-Bastarache</title>
-    <meta name="description" content="Reproduire un article NeurIPS 2026 sur la consolidation de mémoire des LLM : la chute principale redérivée exactement, une case divergente documentée." />
+    <meta name="description" content="Reproduction partielle d'un article NeurIPS 2026 sur la consolidation de mémoire des LLM : la baisse tient, mais le tableau 2 emploie un mode que la méthode exclut." />
     <link rel="canonical" href="https://williamcaronbastarache.com/projects/fr/projet-neurips-repro-fr.html" />
     <link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html" />
     <link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-neurips-repro-fr.html" />
@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="William Caron-Bastarache" />
     <meta property="og:locale" content="fr_CA" />
     <meta property="og:title" content="Reproduction NeurIPS : mémoires LLM | William Caron-Bastarache" />
-    <meta property="og:description" content="Reproduire un article NeurIPS 2026 sur la consolidation de mémoire des LLM : la chute principale redérivée exactement, une case divergente documentée." />
+    <meta property="og:description" content="Reproduction partielle d'un article NeurIPS 2026 sur la consolidation de mémoire des LLM : la baisse tient, mais le tableau 2 emploie un mode que la méthode exclut." />
     <meta property="og:url" content="https://williamcaronbastarache.com/projects/fr/projet-neurips-repro-fr.html" />
     <meta property="og:image" content="https://williamcaronbastarache.com/img/og-cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -50,10 +50,10 @@
               <span class="eyebrow">NeurIPS 2026 × Hugging Face · Repro Hackathon</span>
               <h1 class="name"><span>Reproduire « Useful Memories Become Faulty When Continuously Updated by LLMs »</span></h1>
               <p class="subtitle">
-                Redériver un résultat de NeurIPS 2026 à partir des résultats archivés par tâche. La chute principale se reproduit exactement, une case du tableau non, et les barres d'erreur de l'article reposent sur une notion d'exécution plus étroite qu'il n'y paraît.
+                Partiellement reproduit. La baisse est réelle et plus marquée dans les nouvelles exécutions, mais le tableau 2 est produit avec un mode d'évaluation que la méthode de l'article exclut, une case imprimée n'a pas de source correspondante et le bassin de tâches n'est pas celui que la règle annoncée produit.
               </p>
               <div class="cta-row" style="justify-content:center;">
-                <a class="btn btn-primary" href="#findings">Ce que la reproduction a montré</a>
+                <a class="btn btn-primary" href="#findings">Ce qui tient et ce qui ne tient pas</a>
                 <a class="btn btn-ghost" href="https://github.com/will13cb/faulty-llm-memories-repro" target="_blank" rel="noopener noreferrer">Code et journaux</a>
               </div>
             </div>
@@ -67,22 +67,33 @@
             <div class="card">
               <h2>De quoi il s'agit</h2>
               <p class="muted">
-                Une reproduction de l'article <em>Useful Memories Become Faulty When Continuously Updated by LLMs</em>,
-                réalisée dans le cadre du ML Intern Repro Hackathon NeurIPS 2026 × Hugging Face.
+                Une reproduction de l'article <em>Useful Memories Become Faulty When Continuously Updated by LLMs</em>
+                (arXiv 2605.12978, tableau 2), réalisée dans le cadre du ML Intern Repro Hackathon
+                NeurIPS 2026 × Hugging Face. L'affirmation de l'article : GPT-5.4 résout moins de casse-têtes
+                ARC-AGI Stream une fois sa mémoire réécrite un grand nombre de fois, passant de 58,5 % sans mémoire
+                à 38,5 % après dix époques de mises à jour.
               </p>
               <p class="muted">
                 Le but d'une reproduction n'est pas de donner raison à l'article. C'est de déterminer quelles parties
-                tiennent lorsqu'une autre personne les exécute, et de dire clairement où elles ne tiennent pas.
+                tiennent lorsqu'une autre personne les exécute, et de dire clairement où elles ne tiennent pas. Ici
+                la baisse tient et plusieurs chiffres imprimés ne tiennent pas : le verdict est donc partiel.
+              </p>
+              <p class="muted">
+                Si tout cela est vérifiable, c'est parce que les auteurs ont publié leur code et leurs sorties de
+                modèle brutes. L'essentiel du travail consiste à comparer ce que l'article imprime à ce que sa
+                propre archive contient, puis à payer assez de nouvelles exécutions pour voir si cette archive est
+                représentative.
               </p>
             </div>
             <div class="card">
               <h2>En bref</h2>
               <div class="bullets">
-                <div class="bullet"><label>Contexte</label><div>ML Intern Repro Hackathon NeurIPS 2026 × Hugging Face, décembre 2026.</div></div>
-                <div class="bullet"><label>Résultat clé</label><div>Le pass@1 sur ARC-Stream redérivé à partir des résultats archivés par tâche, sur 33 tâches. Correspondance exacte avec la figure publiée.</div></div>
-                <div class="bullet"><label>Reproduction</label><div>Du clone à froid au résultat en une minute environ. Aucune clé d'API requise.</div></div>
-                <div class="bullet"><label>Code</label><div><a href="https://github.com/will13cb/faulty-llm-memories-repro" target="_blank" rel="noopener noreferrer">github.com/will13cb/faulty-llm-memories-repro</a>, avec les journaux complets publiés.</div></div>
-                <div class="bullet"><label>Statut</label><div>Phase de reproduction terminée. L'essai d'autres modèles est en cours.</div></div>
+                <div class="bullet"><label>Verdict</label><div>Partiellement reproduit.</div></div>
+                <div class="bullet"><label>Travail</label><div>Chaque chiffre du tableau 2 recalculé depuis l'archive des auteurs, leur harnais réexécuté sur 2 nouvelles consolidations GPT-5.4, puis 4 analyses supplémentaires, dont une préenregistrée.</div></div>
+                <div class="bullet"><label>Échelle</label><div>33 tâches ARC-AGI Stream, un seul modèle, 15,39 $ d'appels d'API, aucun GPU.</div></div>
+                <div class="bullet"><label>Reproduction</label><div>Un clone à froid régénère chaque fichier de résultats à l'octet près en une minute environ, sans clé d'API.</div></div>
+                <div class="bullet"><label>Publié</label><div><a href="https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-will13cb" target="_blank" rel="noopener noreferrer">Page de résultats sur Hugging Face</a>, avec les sorties d'exécution et les traces d'agents complètes en jeux de données publics.</div></div>
+                <div class="bullet"><label>Code</label><div><a href="https://github.com/will13cb/faulty-llm-memories-repro" target="_blank" rel="noopener noreferrer">github.com/will13cb/faulty-llm-memories-repro</a></div></div>
               </div>
             </div>
           </div>
@@ -91,46 +102,71 @@
 
       <section id="findings">
         <div class="container">
-          <h2>Ce que la reproduction a montré</h2>
-          <p class="muted" style="max-width:780px;">
-            Trois constats, du mieux au moins bien accordé avec l'article.
-          </p>
+          <h2>Ce qui tient et ce qui ne tient pas</h2>
 
           <div class="card" style="margin-top:16px;">
-            <span class="bug-badge found">Reproduit exactement</span>
-            <h3 style="margin:0 0 10px;">Le résultat principal tient</h3>
+            <span class="bug-badge found">Tient</span>
+            <h3 style="margin:0 0 10px;">La baisse est réelle, et plus marquée dans les nouvelles exécutions</h3>
             <p class="muted">
-              Redériver le pass@1 sur ARC-Stream à partir des résultats archivés par tâche reproduit exactement la
-              figure publiée : la performance chute après dix époques de consolidation de la mémoire.
+              Recalculer le pass@1 à partir des résultats archivés par tâche redonne exactement les chiffres publiés :
+              58,5 ± 5,4 sans mémoire, 38,5 ± 5,3 après dix époques. Réexécuter le harnais de bout en bout sur deux
+              nouvelles consolidations reproduit la direction et dépasse l'ampleur de la chute.
             </p>
-            <div class="stats stack">
-              <div class="stat">
-                <b>58,5 <i>± 5,4</i></b><span>pass@1, avant consolidation</span>
-              </div>
-              <div class="stat">
-                <b>38,5 <i>± 5,3</i></b><span>pass@1, après 10 époques de consolidation</span>
-                <div class="d">Les deux valeurs sont redérivées des résultats archivés par tâche sur 33 tâches, et correspondent toutes deux aux chiffres publiés.</div>
-              </div>
+            <div class="stats">
+              <div class="stat"><b>−20,0 <i>pts</i></b><span>archive, époque 10 contre sans mémoire</span></div>
+              <div class="stat"><b>−33,3 <i>pts</i></b><span>nouvelle consolidation 1</span></div>
+              <div class="stat"><b>−30,3 <i>pts</i></b><span>nouvelle consolidation 2</span></div>
             </div>
+            <p class="muted" style="margin-top:12px;">
+              Les nouvelles exécutions reposent sur un seul échantillon par tâche : chacune s'inscrit dans une erreur
+              type d'environ 8 points et aucune n'est à elle seule une mesure précise. Le recoupement est plus
+              difficile à écarter : les deux nouvelles exécutions ont échoué sur les 13 tâches qui passaient de
+              résolues à échouées dans la comparaison archivée.
+            </p>
           </div>
 
           <div class="grid grid-2" style="margin-top:16px;">
             <div class="card">
-              <span class="bug-badge missed">Une case diverge</span>
-              <h3 style="margin:0 0 10px;">Le pass@10 à l'époque 1</h3>
+              <span class="bug-badge missed">Ne tient pas</span>
+              <h3 style="margin:0 0 10px;">Le tableau 2 emploie un mode d'évaluation que la méthode exclut</h3>
               <p class="muted">
-                Les résultats archivés donnent 27 tâches résolues sur 33 à l'époque 1 en pass@10. Le tableau publié
-                en imprime 22 sur 33. Toutes les autres cases vérifiées concordent : l'écart est donc documenté
-                plutôt qu'expliqué à la hâte.
+                Le tableau 2 est produit avec le mode en deux étapes : le harnais fait d'abord choisir au modèle une
+                entrée de mémoire, puis lui fait résoudre la tâche avec celle-ci. La section 3 de l'article décrit
+                autre chose, soit toutes les entrées de mémoire fournies dans le contexte, c'est-à-dire le mode en une
+                étape. Le choix n'est pas cosmétique : le mode en une étape obtient de meilleurs résultats partout où
+                il est mesuré, 16 tâches contre 11 à l'époque 10 de la deuxième nouvelle exécution.
               </p>
             </div>
             <div class="card">
-              <span class="bug-badge missed">Une réserve sur les barres d'erreur</span>
-              <h3 style="margin:0 0 10px;">Ce que « 10 exécutions » désigne</h3>
+              <span class="bug-badge missed">Ne tient pas</span>
+              <h3 style="margin:0 0 10px;">Une case imprimée sans source correspondante</h3>
               <p class="muted">
-                Les dix exécutions de l'article sont dix échantillons tirés contre une seule consolidation, et non dix
-                consolidations indépendantes. L'écart entre échantillons est donc plus étroit que ne le serait l'écart
-                entre consolidations : les barres d'erreur rapportées pourraient sous-estimer la variance réelle.
+                L'article imprime un pass@10 de 22 sur 33 à l'époque 1. La case archivée correspondante, en deux
+                étapes, est de 27 sur 33. Parmi toutes les cases archivées sur 33 tâches, 22 sur 33 correspond au
+                chiffre de l'époque 10 en une étape, ce qui évoque une valeur reprise d'une autre ligne. Tous les
+                autres chiffres imprimés vérifiés ont bien une case archivée correspondante, à deux exceptions qui
+                n'en ont aucune.
+              </p>
+            </div>
+            <div class="card">
+              <span class="bug-badge missed">Ne tient pas</span>
+              <h3 style="margin:0 0 10px;">Le bassin de tâches ne suit pas la règle annoncée</h3>
+              <p class="muted">
+                L'article énonce une règle de sélection pour le bassin de 33 tâches, et le bassin archivé n'est pas
+                celui que cette règle produit. Des vérifications par moitiés et par loi bêta-binomiale estiment un
+                faible effet de sélection sur la référence sans mémoire. Elles n'établissent pas jusqu'où cet effet
+                se répercute sur la comparaison principale, et la page le dit au lieu d'en tirer une affirmation
+                plus forte.
+              </p>
+            </div>
+            <div class="card">
+              <span class="bug-badge missed">Ne tient pas</span>
+              <h3 style="margin:0 0 10px;">« Dix exécutions » désigne dix échantillons d'une seule mémoire</h3>
+              <p class="muted">
+                Les dix exécutions de chaque époque sont dix échantillons d'évaluation tirés contre une seule mémoire
+                consolidée, et non dix consolidations indépendantes. Les barres d'erreur décrivent donc le bruit
+                d'échantillonnage à l'intérieur d'une mémoire, et non la variation entre mémoires, qui est pourtant
+                la quantité sur laquelle repose l'argument de l'article.
               </p>
             </div>
           </div>
@@ -139,16 +175,75 @@
 
       <section>
         <div class="container">
-          <div class="card">
-            <h2>Reproductible depuis un clone à froid</h2>
-            <p class="muted">
-              Le dépôt contient le code et les journaux, et le résultat revient en une minute environ depuis un clone
-              neuf, sans clé d'API. Une reproduction difficile à exécuter est une affirmation plutôt qu'une
-              vérification : le coût de la réexécution a donc été traité comme faisant partie du livrable.
-            </p>
-            <p class="muted">
-              L'application de la même procédure à d'autres modèles est en cours.
-            </p>
+          <h2>Des analyses que l'article ne mène pas</h2>
+          <p class="muted" style="max-width:780px;">
+            Si une mémoire réécrite nuit, il vaut la peine de demander ce qu'elle fait au lieu d'aider. Trois analyses
+            pointent dans la même direction : l'entrée suit ce qui vient d'être vu, et ce n'est pas ce qui généralise.
+          </p>
+          <div class="grid grid-3" style="margin-top:14px;">
+            <div class="card">
+              <h3>Un test d'échange préenregistré</h3>
+              <p class="muted">
+                Les entrées de mémoire figées obtiennent 20,6 points de plus sur leur propre famille de tâches que sur
+                les cinq autres, 72,7 contre 52,1, avec un p de 0,016 par permutation de signes. L'analyse a été
+                enregistrée sur le Hub avant le premier appel d'échange : le résultat n'est donc pas un choix fait
+                après avoir vu la matrice.
+              </p>
+            </div>
+            <div class="card">
+              <h3>La mémoire suit la dernière tâche vue</h3>
+              <p class="muted">
+                Un apparieur automatique a trouvé que l'entrée unique décrivait la même famille que la tâche qui
+                venait d'être présentée dans 288 étapes sur 330 pour une consolidation et 295 sur 330 pour l'autre,
+                contre une référence par décalage circulaire au p de 0,003 dans chaque cas. Les échecs d'appariement
+                ont été conservés dans le décompte.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Où se situe la perte</h3>
+              <p class="muted">
+                À l'époque 10, les familles non ciblées reculent avec des intervalles à 95 % excluant zéro, dans
+                l'archive comme dans les deux nouvelles exécutions, et sous les deux modes. Le gain correspondant sur
+                la famille ciblée n'apparaît que dans l'archive. Le profil évoque de l'interférence plutôt que de
+                l'oubli.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>Reproductible depuis un clone à froid</h2>
+              <p class="muted">
+                Trois commandes régénèrent chaque fichier de <code>results/</code> à l'octet près en une minute
+                environ, sans clé d'API, et l'aller-retour a été testé : l'espace publié téléchargé dans un dossier
+                vide puis réexécuté depuis zéro. Une reproduction difficile à exécuter est une affirmation plutôt
+                qu'une vérification : le coût de la réexécution a donc été traité comme faisant partie du livrable.
+              </p>
+              <p class="muted">
+                Les étapes payantes passent par un relais de comptage doté d'un plafond de dépense strict. Une
+                exécution a atteint ce plafond en cours de route ; l'arrêt figure dans les journaux publiés plutôt
+                que d'en avoir été retiré en douce.
+              </p>
+            </div>
+            <div class="card">
+              <h2>Ce que cela ne peut pas trancher</h2>
+              <p class="muted">
+                Un seul modèle, 33 tâches, deux nouvelles consolidations, un échantillon par tâche et par condition.
+                C'est assez pour dire que la baisse n'est pas un artefact de l'archive, et assez pour documenter là où
+                les chiffres imprimés et la description de la méthode divergent. Ce n'est pas assez pour fixer
+                l'ampleur de l'effet, et rien ici ne prétend le contraire.
+              </p>
+              <p class="muted">
+                Les analyses supplémentaires sont plus étroites encore. Le test d'échange est préenregistré et les
+                décomptes de réécriture sont importants, mais tous deux décrivent un seul format de mémoire sur un
+                seul banc d'essai. C'est une raison de pousser plus loin, pas un constat sur les systèmes de
+                mémoire en général.
+              </p>
+            </div>
           </div>
         </div>
       </section>

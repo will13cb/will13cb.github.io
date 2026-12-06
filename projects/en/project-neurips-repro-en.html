@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- SEO -->
     <title>NeurIPS Reproduction: Faulty LLM Memories | William Caron-Bastarache</title>
-    <meta name="description" content="Reproducing a NeurIPS 2026 paper on LLM memory consolidation: the headline ARC-Stream drop re-derived exactly, with one disagreeing cell documented." />
+    <meta name="description" content="A partial reproduction of a NeurIPS 2026 paper on LLM memory consolidation: the decline holds, but Table 2 uses a caller the methods section rules out." />
     <link rel="canonical" href="https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html" />
     <link rel="alternate" hreflang="en" href="https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html" />
     <link rel="alternate" hreflang="fr" href="https://williamcaronbastarache.com/projects/fr/projet-neurips-repro-fr.html" />
@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="William Caron-Bastarache" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="NeurIPS Reproduction: Faulty LLM Memories | William Caron-Bastarache" />
-    <meta property="og:description" content="Reproducing a NeurIPS 2026 paper on LLM memory consolidation: the headline ARC-Stream drop re-derived exactly, with one disagreeing cell documented." />
+    <meta property="og:description" content="A partial reproduction of a NeurIPS 2026 paper on LLM memory consolidation: the decline holds, but Table 2 uses a caller the methods section rules out." />
     <meta property="og:url" content="https://williamcaronbastarache.com/projects/en/project-neurips-repro-en.html" />
     <meta property="og:image" content="https://williamcaronbastarache.com/img/og-cover.png" />
     <meta property="og:image:width" content="1200" />
@@ -50,10 +50,10 @@
               <span class="eyebrow">NeurIPS 2026 × Hugging Face · Repro Hackathon</span>
               <h1 class="name"><span>Reproducing "Useful Memories Become Faulty When Continuously Updated by LLMs"</span></h1>
               <p class="subtitle">
-                Re-deriving a NeurIPS 2026 result from archived per-task outcomes. The headline drop reproduces exactly, one table cell does not, and the paper's error bars rest on a narrower notion of a run than they appear to.
+                Partially reproduced. The decline is real and larger in fresh runs, but Table 2 is produced with a caller the paper's own methods section rules out, one printed cell has no matching source, and the task pool is not the one the stated rule produces.
               </p>
               <div class="cta-row" style="justify-content:center;">
-                <a class="btn btn-primary" href="#findings">What the reproduction found</a>
+                <a class="btn btn-primary" href="#findings">What held, and what did not</a>
                 <a class="btn btn-ghost" href="https://github.com/will13cb/faulty-llm-memories-repro" target="_blank" rel="noopener noreferrer">Code and logs</a>
               </div>
             </div>
@@ -67,22 +67,31 @@
             <div class="card">
               <h2>What this is</h2>
               <p class="muted">
-                A reproduction of the paper <em>Useful Memories Become Faulty When Continuously Updated by LLMs</em>,
-                done for the NeurIPS 2026 × Hugging Face ML Intern Repro Hackathon.
+                A reproduction of <em>Useful Memories Become Faulty When Continuously Updated by LLMs</em>
+                (arXiv 2605.12978, Table 2), done for the NeurIPS 2026 × Hugging Face ML Intern Repro Hackathon.
+                The paper's claim: GPT-5.4 solves fewer ARC-AGI Stream puzzles once its memory has been rewritten
+                many times, falling from 58.5% with no memory to 38.5% after ten epochs of updates.
               </p>
               <p class="muted">
                 The goal of a reproduction is not to agree with the paper. It is to find out which parts hold when
-                someone else runs them, and to say plainly where they do not.
+                someone else runs them, and to say plainly where they do not. Here the decline held and several
+                printed figures did not, so the verdict is partial rather than clean either way.
+              </p>
+              <p class="muted">
+                What makes any of this checkable is that the authors published their code and their raw model
+                outputs. Most of the work here is comparing what the paper prints against what its own archive
+                contains, and then paying for enough fresh runs to see whether the archive is representative.
               </p>
             </div>
             <div class="card">
               <h2>At a glance</h2>
               <div class="bullets">
-                <div class="bullet"><label>Context</label><div>NeurIPS 2026 × Hugging Face ML Intern Repro Hackathon, December 2026.</div></div>
-                <div class="bullet"><label>Headline</label><div>ARC-Stream pass@1 re-derived from archived per-task outcomes across 33 tasks. Exact match to the published figure.</div></div>
-                <div class="bullet"><label>Reproducing</label><div>Clean clone to result in about a minute. No API key required.</div></div>
-                <div class="bullet"><label>Code</label><div><a href="https://github.com/will13cb/faulty-llm-memories-repro" target="_blank" rel="noopener noreferrer">github.com/will13cb/faulty-llm-memories-repro</a>, with full logs published alongside.</div></div>
-                <div class="bullet"><label>Status</label><div>Reproduction phase complete. Testing other models is in progress.</div></div>
+                <div class="bullet"><label>Verdict</label><div>Partially reproduced.</div></div>
+                <div class="bullet"><label>Done</label><div>Recomputed every Table 2 number from the authors' archive, re-ran their harness on 2 fresh GPT-5.4 consolidations, then added 4 extension analyses, one of them pre-registered.</div></div>
+                <div class="bullet"><label>Scale</label><div>33 ARC-AGI Stream tasks, one model, $15.39 of API calls, no GPU.</div></div>
+                <div class="bullet"><label>Reproducing</label><div>A clean clone regenerates every result file byte-for-byte in about a minute, with no API key.</div></div>
+                <div class="bullet"><label>Published</label><div><a href="https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-will13cb" target="_blank" rel="noopener noreferrer">Results page on Hugging Face</a>, with the run outputs and the full agent traces as public datasets.</div></div>
+                <div class="bullet"><label>Code</label><div><a href="https://github.com/will13cb/faulty-llm-memories-repro" target="_blank" rel="noopener noreferrer">github.com/will13cb/faulty-llm-memories-repro</a></div></div>
               </div>
             </div>
           </div>
@@ -91,45 +100,66 @@
 
       <section id="findings">
         <div class="container">
-          <h2>What the reproduction found</h2>
-          <p class="muted" style="max-width:780px;">
-            Three outcomes, in descending order of how well they agree with the paper.
-          </p>
+          <h2>What held, and what did not</h2>
 
           <div class="card" style="margin-top:16px;">
-            <span class="bug-badge found">Reproduced exactly</span>
-            <h3 style="margin:0 0 10px;">The headline result holds</h3>
+            <span class="bug-badge found">Held</span>
+            <h3 style="margin:0 0 10px;">The decline is real, and larger in the fresh runs</h3>
             <p class="muted">
-              Re-deriving ARC-Stream pass@1 from the archived per-task outcomes reproduces the published figure
-              exactly: performance falls after ten memory-consolidation epochs.
+              Recomputing pass@1 from the authors' archived per-task outcomes returns their published figures
+              exactly: 58.5 ± 5.4 with no memory, 38.5 ± 5.3 after ten epochs. Re-running the harness end to end on
+              two new consolidations reproduces the direction and overshoots the size of the drop.
             </p>
-            <div class="stats stack">
-              <div class="stat">
-                <b>58.5 <i>± 5.4</i></b><span>pass@1, before consolidation</span>
-              </div>
-              <div class="stat">
-                <b>38.5 <i>± 5.3</i></b><span>pass@1, after 10 consolidation epochs</span>
-                <div class="d">Both figures re-derived from archived per-task outcomes over 33 tasks, and both match the published numbers.</div>
-              </div>
+            <div class="stats">
+              <div class="stat"><b>−20.0 <i>pts</i></b><span>archive, epoch 10 vs no memory</span></div>
+              <div class="stat"><b>−33.3 <i>pts</i></b><span>fresh consolidation 1</span></div>
+              <div class="stat"><b>−30.3 <i>pts</i></b><span>fresh consolidation 2</span></div>
             </div>
+            <p class="muted" style="margin-top:12px;">
+              The fresh runs use one sample per task, so each sits inside a standard error of roughly 8 points and
+              none of them is a precise measurement on its own. What is harder to dismiss is the overlap: both fresh
+              runs failed on all 13 tasks that flipped from solved to failed in the archived comparison.
+            </p>
           </div>
 
           <div class="grid grid-2" style="margin-top:16px;">
             <div class="card">
-              <span class="bug-badge missed">One cell disagrees</span>
-              <h3 style="margin:0 0 10px;">Epoch-1 pass@10</h3>
+              <span class="bug-badge missed">Did not hold</span>
+              <h3 style="margin:0 0 10px;">Table 2 uses a caller the methods section rules out</h3>
               <p class="muted">
-                The archived outcomes give 27 of 33 tasks solved at epoch 1 under pass@10. The published table prints
-                22 of 33. Every other cell checked agrees, so this is documented rather than explained away.
+                Table 2 is produced with the two-stage caller, where the harness first makes the model pick one
+                memory entry and then solve with it. Section 3 of the paper describes something else: all memory
+                entries provided in context, which is the one-stage caller. The choice is not cosmetic. One-stage
+                scores higher everywhere it is measured, by 16 tasks against 11 at epoch 10 in the second fresh run.
               </p>
             </div>
             <div class="card">
-              <span class="bug-badge missed">A caveat on the error bars</span>
-              <h3 style="margin:0 0 10px;">What "10 runs" refers to</h3>
+              <span class="bug-badge missed">Did not hold</span>
+              <h3 style="margin:0 0 10px;">One printed cell has no matching source</h3>
               <p class="muted">
-                The paper's ten runs are ten samples drawn against a single consolidation, not ten independent
-                consolidations. The spread between samples is therefore narrower than the spread between
-                consolidations would be, so the reported error bars may understate the real variance.
+                The paper prints epoch-1 pass@10 as 22 of 33. The archived epoch-1 two-stage cell is 27 of 33. Among
+                all the archived 33-task cells, 22 of 33 is the epoch-10 one-stage figure, which suggests a value
+                carried over from a different row. Every other printed number checked does have a matching
+                archived cell, with two exceptions that have none at all.
+              </p>
+            </div>
+            <div class="card">
+              <span class="bug-badge missed">Did not hold</span>
+              <h3 style="margin:0 0 10px;">The task pool does not follow the stated rule</h3>
+              <p class="muted">
+                The paper gives a selection rule for the 33-task pool, and the archived pool is not the pool that
+                rule produces. Split-half and beta-binomial checks put a small selection effect on the no-memory
+                baseline. They do not establish how far that carries into the headline comparison, and the page says
+                so rather than rounding it up into a stronger claim.
+              </p>
+            </div>
+            <div class="card">
+              <span class="bug-badge missed">Did not hold</span>
+              <h3 style="margin:0 0 10px;">"Ten runs" is ten samples of one memory</h3>
+              <p class="muted">
+                Each epoch's ten runs are ten evaluation samples drawn against a single consolidated memory, not ten
+                independent consolidations. The error bars therefore describe sampling noise within one memory, and
+                not the variation between memories, which is the quantity the paper's argument actually rests on.
               </p>
             </div>
           </div>
@@ -138,16 +168,70 @@
 
       <section>
         <div class="container">
-          <div class="card">
-            <h2>Reproducible from a clean clone</h2>
-            <p class="muted">
-              The repository carries the code and the logs, and the result comes back in about a minute from a fresh
-              clone with no API key. A reproduction that is hard to run is a claim rather than a check, so the cost of
-              re-running it was treated as part of the deliverable.
-            </p>
-            <p class="muted">
-              Extending the same procedure to other models is in progress.
-            </p>
+          <h2>Extensions the paper does not run</h2>
+          <p class="muted" style="max-width:780px;">
+            If a rewritten memory hurts, it is worth asking what it is doing instead of helping. Three analyses point
+            the same way: the entry tracks whatever was streamed most recently, and that is not what generalizes.
+          </p>
+          <div class="grid grid-3" style="margin-top:14px;">
+            <div class="card">
+              <h3>A pre-registered swap test</h3>
+              <p class="muted">
+                Frozen memory entries scored 20.6 points higher on their own task family than on the other five,
+                72.7 against 52.1, with a sign-flip permutation p of 0.016. The analysis was registered on the Hub
+                before the first swap call was made, so the result is not a choice made after seeing the matrix.
+              </p>
+            </div>
+            <div class="card">
+              <h3>The memory tracks the last task seen</h3>
+              <p class="muted">
+                An automatic matcher found the single entry describing the same family as the task just streamed in
+                288 of 330 steps in one consolidation and 295 of 330 in the other, against a circular-shift baseline
+                with p of 0.003 in each. Misses were kept in the count rather than dropped.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Where the loss falls</h3>
+              <p class="muted">
+                At epoch 10 the non-target families decline with 95% intervals excluding zero, in the archive and in
+                both fresh runs, under both callers. The matching gain on the target family appears only in the
+                archive. The pattern fits interference rather than forgetting.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="grid grid-2">
+            <div class="card">
+              <h2>Reproducible from a clean clone</h2>
+              <p class="muted">
+                Three commands regenerate every file in <code>results/</code> byte-for-byte in about a minute, with
+                no API key, and this was tested round-trip: the published Space downloaded into an empty folder and
+                re-run from scratch. A reproduction that is hard to run is a claim rather than a check, so the cost
+                of re-running it was treated as part of the deliverable.
+              </p>
+              <p class="muted">
+                The paid steps go through a metering proxy with a hard spend cap. One run hit that cap mid-arm; the
+                halt is in the published logs rather than quietly removed.
+              </p>
+            </div>
+            <div class="card">
+              <h2>What this cannot settle</h2>
+              <p class="muted">
+                One model, 33 tasks, two fresh consolidations, one sample per task and arm. That is enough to say the
+                decline is not an artifact of the archive and enough to document where the printed numbers and the
+                method description part company. It is not enough to pin down the size of the effect, and nothing
+                here claims otherwise.
+              </p>
+              <p class="muted">
+                The extensions are narrower still. The swap test is pre-registered and the overwrite counts are
+                large, but both describe one memory format on one benchmark. They are a reason to look further,
+                not a finding about memory systems in general.
+              </p>
+            </div>
           </div>
         </div>
       </section>

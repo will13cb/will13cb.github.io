@@ -271,23 +271,8 @@
     <h3 style="margin-top:28px;">Terminés</h3>
     <div class="tiles" id="tiles" style="margin-top:12px;">
 
-      <a class="tile sf" href="projects/fr/projet-neurips-repro-fr.html">
-        <div class="thumb" style="background-image: url('/img/neurips-thumb.svg')"></div>
-        <div class="meta">
-          <div class="cat">Recherche / AA · NeurIPS 2026 × Hugging Face</div>
-          <strong>Reproduire un résultat NeurIPS sur la consolidation de mémoire</strong>
-        </div>
-        <div class="desc">
-          Une reproduction partielle. La baisse tient et s'avère plus marquée sur deux nouvelles exécutions
-          GPT-5.4, mais le tableau 2 est produit avec un mode d'évaluation que la méthode de l'article exclut, une
-          case imprimée n'a pas de source correspondante et le bassin de 33 tâches n'est pas celui que la règle
-          annoncée produit. Quatre analyses supplémentaires, dont une préenregistrée. Reproductible depuis un clone
-          à froid en une minute environ, sans clé d'API.
-        </div>
-      </a>
-
       <a class="tile sf" href="projects/fr/projet-alphaforge-fr.html">
-        <div class="thumb" style="background-image: url('/img/alphaforge-thumb.svg')"></div>
+        <div class="thumb" style="background-image: url('/img/alphaforge-thumb-fr.webp')"></div>
         <div class="meta">
           <div class="cat">Multi-agents / AWS · Datathon PolyFinances 2026</div>
           <strong>AlphaForge AI</strong>
@@ -301,7 +286,7 @@
       </a>
 
       <a class="tile sf" href="https://github.com/will13cb/compass" target="_blank" rel="noopener noreferrer">
-        <div class="thumb" style="background-image: url('/img/compass-thumb.svg')"></div>
+        <div class="thumb" style="background-image: url('/img/compass-thumb.webp')"></div>
         <div class="meta">
           <div class="cat">Accessibilité / Agents · GDG × Google, nov. 2026</div>
           <strong>Compass — agent vocal de navigation ↗</strong>
@@ -408,6 +393,38 @@
 
           <div class="subsection" id="research">
             <h3 class="subhead">Recherche</h3>
+
+            <div class="card">
+              <div class="t-item">
+                <div class="t-title">Reproduire « Useful Memories Become Faulty When Continuously Updated by LLMs »</div>
+                <div class="t-org">ML Intern Repro Hackathon NeurIPS 2026 × Hugging Face</div>
+                <div class="t-meta">Décembre 2026 — verdict : partiellement reproduit</div>
+                <p class="muted">
+                  Chaque chiffre du tableau 2 recalculé depuis l'archive des auteurs, puis leur harnais réexécuté sur
+                  deux nouvelles consolidations GPT-5.4. La baisse tient et s'avère plus marquée dans ces nouvelles
+                  exécutions, mais le tableau 2 est produit avec un mode d'évaluation que la méthode de l'article
+                  exclut, une case imprimée n'a pas de source correspondante et le bassin de 33 tâches n'est pas celui
+                  que la règle annoncée produit.
+                </p>
+                <figure class="fig">
+                  <div class="fig-scroll">
+                  <img src="/img/neurips-fig-table2.png" loading="lazy" width="1350" height="700"
+                         alt="Deux panneaux du pass@1 sur 33 tâches, un par mode d'évaluation. Dans les deux, la performance chute de « sans mémoire » à l'époque 1 puis à l'époque 10. Les valeurs du tableau 2, l'archive des auteurs et les deux nouvelles exécutions GPT-5.4 sont tracées côte à côte avec leurs barres d'erreur." />
+                  </div>
+                  <figcaption class="muted">
+                    Chaque condition du tableau 2 sous les deux modes : la valeur imprimée dans l'article, l'archive
+                    des auteurs et les deux nouvelles exécutions. Le panneau de droite correspond au mode décrit à la
+                    section 3 de l'article, et ce n'est pas celui que le tableau 2 rapporte. Figure produite par la
+                    reproduction (en anglais).
+                  </figcaption>
+                </figure>
+                <p style="margin-top:14px;">
+                  <a href="projects/fr/projet-neurips-repro-fr.html">Lire l'analyse →</a> ·
+                  <a href="https://github.com/will13cb/faulty-llm-memories-repro" target="_blank" rel="noopener noreferrer">Code et journaux ↗</a>
+                </p>
+              </div>
+            </div>
+
             <div class="card" style="margin-top:16px;">
               <div class="t-item">
                 <div class="t-title">Le biais d'auto-explication chez les agents LLM</div>
@@ -432,20 +449,37 @@
       <section id="experience">
         <div class="container">
           <h2>Expérience</h2>
+
           <div class="grid grid-2" style="margin-top: 16px">
+            <div class="card feat">
+              <div class="feat-head">
+                <span class="brandmark brp" aria-hidden="true"><img src="/img/logos/brp.png" alt="" width="160" height="160" /></span>
+                <div>
+                  <div class="t-org">BRP</div>
+                  <div class="t-title">Stagiaire en science des données — Optimisation</div>
+                </div>
+              </div>
+              <span class="tag">À venir · Hiver 2027</span>
+              <div class="t-meta" style="margin-top:8px;">Montréal, QC</div>
+              <p class="muted">Optimisation, analyse de données et méthodes quantitatives appliquées à des problèmes opérationnels.</p>
+            </div>
+            <div class="card feat">
+              <div class="feat-head">
+                <span class="brandmark rbc" aria-hidden="true"><img src="/img/logos/rbc.png" alt="" width="160" height="160" /></span>
+                <div>
+                  <div class="t-org">RBC</div>
+                  <div class="t-title">Stagiaire en ingénierie des données — Amplify</div>
+                </div>
+              </div>
+              <span class="tag">À venir · Été 2027</span>
+              <div class="t-meta" style="margin-top:8px;">Toronto, ON</div>
+              <p class="muted">Sélectionné pour le programme Amplify de RBC : une équipe de quatre personnes qui conçoit une solution axée sur les données et la présente.</p>
+            </div>
+          </div>
+
+          <h3 class="subhead-sm">Postes antérieurs</h3>
+          <div class="grid grid-2">
             <div class="card timeline">
-              <div class="t-item">
-                <div class="t-title">Stagiaire en science des données — Optimisation (à venir)</div>
-                <div class="t-org">BRP</div>
-                <div class="t-meta">Montréal, QC — Hiver 2027</div>
-                <p class="muted">Stage à venir portant sur l’optimisation, l’analyse de données et les méthodes quantitatives appliquées à des problèmes opérationnels.</p>
-              </div>
-              <div class="t-item">
-                <div class="t-title">Stagiaire en ingénierie des données — Amplify (à venir)</div>
-                <div class="t-org">RBC</div>
-                <div class="t-meta">Toronto, ON — Été 2027</div>
-                <p class="muted">Sélectionné pour le programme Amplify de RBC : une équipe de quatre personnes qui conçoit une solution axée sur les données et la présente.</p>
-              </div>
               <div class="t-item">
                 <div class="t-title">Sauveteur (Lifeguard)</div>
                 <div class="t-org">Ville de Brossard</div>
@@ -486,18 +520,18 @@
             <div class="card timeline">
               <div class="t-item">
                 <div class="t-title">Membre</div>
-                <div class="t-org">Club d'investissement PolyFinances, Polytechnique Montréal</div>
-                <div class="t-meta">Automne 2026</div>
-                <p class="muted">Séances de finance quantitative portant sur les données alternatives, l'arbitrage statistique, la plateforme de négociation RIT ainsi que les titres FICC, chacune suivie d'une étude de cas.</p>
-                <p style="margin-top:10px;"><a href="projects/fr/projet-nowcast-revenus-fr.html">Étude de cas : estimer des revenus à partir de données de cartes de crédit →</a></p>
+                <div class="t-org">UdeM AI</div>
+                <div class="t-meta">2026 à aujourd'hui</div>
+                <p class="muted">Groupe étudiant consacré à la recherche en apprentissage automatique : séances de lecture d'articles, hackathons et projets de groupe.</p>
               </div>
             </div>
             <div class="card timeline">
               <div class="t-item">
                 <div class="t-title">Membre</div>
-                <div class="t-org">UdeM AI</div>
-                <div class="t-meta">2026 à aujourd'hui</div>
-                <p class="muted">Groupe étudiant consacré à la recherche en apprentissage automatique : séances de lecture d'articles, hackathons et projets de groupe.</p>
+                <div class="t-org">Club d'investissement PolyFinances, Polytechnique Montréal</div>
+                <div class="t-meta">Automne 2026</div>
+                <p class="muted">Séances de finance quantitative portant sur les données alternatives, l'arbitrage statistique, la plateforme de négociation RIT ainsi que les titres FICC, chacune suivie d'une étude de cas.</p>
+                <p style="margin-top:10px;"><a href="projects/fr/projet-nowcast-revenus-fr.html">Étude de cas : estimer des revenus à partir de données de cartes de crédit →</a></p>
               </div>
             </div>
           </div>
